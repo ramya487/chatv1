@@ -20,7 +20,7 @@ const Login = () => {
           alert(JSON.stringify(values, null, 2));
         }}
       >
-        <Form> {/*from formik - handles on submit*/}
+        <Form> {/*from formik - handles onsubmit*/}
           <VStack spacing={4}>
             <MyEmailInput
               name="email"
