@@ -7,8 +7,8 @@ const TabComponent = () => {
   return (
     <Tabs isFitted variant="enclosed">
       <TabList mb="1em">
-        <Tab>Login</Tab>
-        <Tab>Sign Up</Tab>
+        <Tab fontSize='sm'>Login</Tab>
+        <Tab fontSize='sm'>Sign Up</Tab>
       </TabList>
       <TabPanels>
         <TabPanel>

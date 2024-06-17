@@ -6,7 +6,7 @@ const Login = () => {
   return (
     <Container centerContent bg="slategrey" gap="20px">
       <Box
-        m="40px 0 0 0"
+        m="10px 0 0 0"
         w="100%"
         display="flex"
         justifyContent="center"
@@ -14,7 +14,7 @@ const Login = () => {
         bg="white"
         padding="10px"
       >
-        <Text fontSize="lg">Chat Application</Text>
+        <Text fontSize="md">Chat Application</Text>
       </Box>
       <Box width="100%" borderRadius="lg" bg="white" padding="20px">
         <TabComponent />

@@ -10,13 +10,13 @@ import {
 import { useField } from "formik";
 import { useState } from "react";
 
-export const MyEmailInput: React.FC<any> = ({ label, ...props }) => {
+export const MyTextInput: React.FC<any> = ({ label, ...props }) => {
   const [field, meta] = useField(props);
   return (
     <>
       <FormControl isInvalid={meta.touched && meta.error ? true : false}>
-        <FormLabel fontSize="sm">{label}</FormLabel>
-        <Input {...field} {...props} fontSize="sm" />
+        <FormLabel fontSize="xs">{label}</FormLabel>
+        <Input {...field} {...props} fontSize="xs" />
         {meta.touched && meta.error ? (
           <FormErrorMessage fontSize="xs">{meta.error}</FormErrorMessage>
         ) : null}
@@ -34,14 +34,14 @@ export const MyPasswordInput: React.FC<any> = ({ label, ...props }) => {
   return (
     <>
       <FormControl isInvalid={meta.touched && meta.error ? true : false}>
-        <FormLabel fontSize="sm">{label}</FormLabel>
+        <FormLabel fontSize="xs">{label}</FormLabel>
         <InputGroup size="md">
           <Input
             pr="4.5rem"
             type={show ? "text" : "password"}
             {...field}
             {...props}
-            fontSize="sm"
+            fontSize="xs"
           />
           <InputRightElement width="4.5rem">
             <Button h="1.75rem" size="sm" onClick={handleClick} fontSize="xs">

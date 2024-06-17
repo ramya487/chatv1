@@ -3,26 +3,22 @@ import React from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { VStack } from "@chakra-ui/react";
-import { MyEmailInput, MyPasswordInput, SubmitButton } from "./Inputs";
+import { MyTextInput, MyPasswordInput, SubmitButton } from "./Inputs";
+import { LoginSchema, loginInitialValues } from "@/app/schema/auth/authSchema";
 
 const Login = () => {
   return (
     <div>
       <Formik
-        initialValues={{ email: "", passwd: "" }}
-        validationSchema={Yup.object({
-          email: Yup.string()
-            .email("Invalid email address")
-            .required("Required"),
-          passwd: Yup.string().required("Required"),
-        })}
+        initialValues={loginInitialValues}
+        validationSchema={LoginSchema}
         onSubmit={(values) => {
           alert(JSON.stringify(values, null, 2));
         }}
       >
         <Form> {/*from formik - handles onsubmit*/}
           <VStack spacing={4}>
-            <MyEmailInput
+            <MyTextInput
               name="email"
               placeholder="Enter your email"
               type="email"
