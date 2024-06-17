@@ -4,7 +4,7 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { VStack } from "@chakra-ui/react";
 import { MyTextInput, MyPasswordInput, SubmitButton } from "./Inputs";
-import { LoginSchema, loginInitialValues } from "@/app/schema/auth/authSchema";
+import { LoginSchema, loginInitialValues } from "@/schema/auth/authSchema";
 
 const Login = () => {
   return (

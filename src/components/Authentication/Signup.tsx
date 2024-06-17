@@ -7,7 +7,7 @@ import { MyTextInput, MyPasswordInput, SubmitButton } from "./Inputs";
 import {
   SignupSchema,
   signupInitialValues,
-} from "@/app/schema/auth/authSchema";
+} from "@/schema/auth/authSchema";
 
 const Signup = () => {
   return (
