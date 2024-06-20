@@ -4,50 +4,75 @@ import { Formik, Form } from "formik";
 
 import { HStack, VStack } from "@chakra-ui/react";
 import { MyTextInput, MyPasswordInput, SubmitButton } from "./Inputs";
-import {
-  SignupSchema,
-  signupInitialValues,
-} from "@/schema/auth/authSchema";
+import { SignupSchema, signupInitialValues } from "@/schema/auth/authSchema";
+import { instance as AuthInstance } from "@/axios/auth";
+import displayToast from "../utils/displayToast";
+
+interface formValues {
+  name: string;
+  email: string;
+  passwd: string;
+  confirmpass: string;
+}
 
 const Signup = () => {
+
+  const handleSignup = async (
+    values: formValues,
+    setSubmitting: any,
+    resetForm: any
+  ) => {
+    try {
+      const response = await AuthInstance.post("/signup", values);
+      resetForm();
+      displayToast(true, response.data.message);
+    } catch (error: any) {
+      displayToast(false, error.response.data.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div>
       <Formik
         initialValues={signupInitialValues}
         validationSchema={SignupSchema}
-        onSubmit={(values) => {
-          alert(JSON.stringify(values, null, 2));
+        onSubmit={(values, { setSubmitting, resetForm }) => {
+          handleSignup(values, setSubmitting, resetForm);
         }}
       >
-        <Form>
-          <VStack spacing={4}>
-            <MyTextInput
-              label="Name"
-              type="text"
-              name="username"
-              placeholder="Enter your name"
-            />
-            <MyTextInput
-              label="Email"
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-            />
-            <HStack spacing={4}>
-              <MyPasswordInput
-                label="Password"
-                name="passwd"
-                placeholder="Enter your password"
+        {(formik) => (
+          <Form>
+            <VStack spacing={4}>
+              <MyTextInput
+                label="Name"
+                type="text"
+                name="name"
+                placeholder="Enter your name"
               />
-              <MyPasswordInput
-                label="Confirm Password"
-                name="confirmpass"
-                placeholder="Enter your password"
+              <MyTextInput
+                label="Email"
+                type="email"
+                name="email"
+                placeholder="Enter your email"
               />
-            </HStack>
-            <SubmitButton />
-          </VStack>
-        </Form>
+              <HStack spacing={4}>
+                <MyPasswordInput
+                  label="Password"
+                  name="passwd"
+                  placeholder="Enter your password"
+                />
+                <MyPasswordInput
+                  label="Confirm Password"
+                  name="confirmpass"
+                  placeholder="Enter your password"
+                />
+              </HStack>
+              <SubmitButton isSubmitting={formik.isSubmitting} />
+            </VStack>
+          </Form>
+        )}
       </Formik>
     </div>
   );

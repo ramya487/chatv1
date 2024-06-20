@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 
 export const SignupSchema = Yup.object({
-  username: Yup.string()
+  name: Yup.string()
     .min(5, "Min 5 characters")
     .max(10, "Max 10 characters")
     .required("Required"),
@@ -24,7 +24,7 @@ export const LoginSchema = Yup.object({
 });
 
 export const signupInitialValues = {
-  username: "",
+  name: "",
   email: "",
   passwd: "",
   confirmpass: "",
