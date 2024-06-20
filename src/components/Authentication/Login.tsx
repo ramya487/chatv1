@@ -5,9 +5,9 @@ import { VStack } from "@chakra-ui/react";
 import { MyTextInput, MyPasswordInput, SubmitButton } from "./Inputs";
 import { LoginSchema, loginInitialValues } from "@/schema/auth/authSchema";
 import { instance as AuthInstance } from "@/axios/auth";
-import displayToast from "../utils/displayToast";
+import displayToast from "../../utils/displayToast";
 import { useRouter } from 'next/navigation'
-import generateMessage from "../utils/messageCheck";
+import generateMessage from "../../utils/messageCheck";
 
 interface formValues {
   email: string;

@@ -6,8 +6,8 @@ import { HStack, VStack } from "@chakra-ui/react";
 import { MyTextInput, MyPasswordInput, SubmitButton } from "./Inputs";
 import { SignupSchema, signupInitialValues } from "@/schema/auth/authSchema";
 import { instance as AuthInstance } from "@/axios/auth";
-import displayToast from "../utils/displayToast";
-import generateMessage from "../utils/messageCheck";
+import displayToast from "../../utils/displayToast";
+import generateMessage from "../../utils/messageCheck";
 
 interface formValues {
   name: string;
