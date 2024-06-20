@@ -7,6 +7,7 @@ import { LoginSchema, loginInitialValues } from "@/schema/auth/authSchema";
 import { instance as AuthInstance } from "@/axios/auth";
 import displayToast from "../utils/displayToast";
 import { useRouter } from 'next/navigation'
+import generateMessage from "../utils/messageCheck";
 
 interface formValues {
   email: string;
@@ -25,10 +26,10 @@ const Login = () => {
     try {
       const response = await AuthInstance.post("/login", values);
       resetForm();
-      displayToast(true, response.data.message);
+      displayToast(true, generateMessage(response));
       router.replace("/chats");
     } catch (error: any) {
-      displayToast(false, error.response.data.message);
+      displayToast(false, generateMessage(error.response));
     } finally {
       setSubmitting(false);
     }
