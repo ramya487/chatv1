@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-import { Providers } from './providers'
+import { Providers } from "./providers";
+import { Toaster } from "react-hot-toast";
 
 const jet = JetBrains_Mono({ subsets: ["latin"] });
 
@@ -17,9 +18,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en'>
+    <html lang="en">
       <body className={jet.className}>
-        <Providers>{children}</Providers>
+        <Providers>
+          <Toaster
+            position="bottom-center"
+            toastOptions={{
+              style: {
+                fontSize: "13px",
+              },
+            }}
+          />
+          {children}
+        </Providers>
       </body>
     </html>
   );

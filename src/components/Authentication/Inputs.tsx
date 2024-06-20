@@ -9,6 +9,7 @@ import {
 } from "@chakra-ui/react";
 import { useField } from "formik";
 import { useState } from "react";
+import ClipLoader from "react-spinners/ClipLoader";
 
 export const MyTextInput: React.FC<any> = ({ label, ...props }) => {
   const [field, meta] = useField(props);
@@ -57,10 +58,20 @@ export const MyPasswordInput: React.FC<any> = ({ label, ...props }) => {
   );
 };
 
-export const SubmitButton = () => {
+interface SubmitButtonProp {
+  isSubmitting: boolean;
+}
+
+export const SubmitButton: React.FC<SubmitButtonProp> = ({ isSubmitting }) => {
   return (
-    <Button mt={4} colorScheme="gray" type="submit">
-      Submit
+    <Button mt={4} colorScheme="gray" type="submit" disabled={isSubmitting}>
+      {isSubmitting ? (
+        <>
+          <ClipLoader size={12} />
+        </>
+      ) : (
+        <>Submit</>
+      )}
     </Button>
   );
 };

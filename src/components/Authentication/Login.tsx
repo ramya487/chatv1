@@ -1,37 +1,63 @@
 "use client";
 import React from "react";
 import { Formik, Form } from "formik";
-import * as Yup from "yup";
 import { VStack } from "@chakra-ui/react";
 import { MyTextInput, MyPasswordInput, SubmitButton } from "./Inputs";
 import { LoginSchema, loginInitialValues } from "@/schema/auth/authSchema";
+import { instance as AuthInstance } from "@/axios/auth";
+import displayToast from "../utils/displayToast";
+
+interface formValues {
+  email: string;
+  passwd: string;
+}
 
 const Login = () => {
+
+  const handleLogin = async (
+    values: formValues,
+    setSubmitting: any,
+    resetForm: any
+  ) => {
+    try {
+      const response = await AuthInstance.post("/login", values);
+      resetForm();
+      displayToast(true, response.data.message);
+    } catch (error: any) {
+      displayToast(false, error.response.data.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div>
       <Formik
         initialValues={loginInitialValues}
         validationSchema={LoginSchema}
-        onSubmit={(values) => {
-          alert(JSON.stringify(values, null, 2));
+        onSubmit={(values, { setSubmitting, resetForm }) => {
+          handleLogin(values, setSubmitting, resetForm);
         }}
       >
-        <Form> {/*from formik - handles onsubmit*/}
-          <VStack spacing={4}>
-            <MyTextInput
-              name="email"
-              placeholder="Enter your email"
-              type="email"
-              label="Email"
-            />
-            <MyPasswordInput
-              name="passwd"
-              label="Password"
-              placeholder="Enter your Password"
-            />
-            <SubmitButton />
-          </VStack>
-        </Form>
+        {(formik) => (
+          <Form>
+            {/*from formik - handles onsubmit*/}
+            <VStack spacing={4}>
+              <MyTextInput
+                name="email"
+                placeholder="Enter your email"
+                type="email"
+                label="Email"
+              />
+              <MyPasswordInput
+                name="passwd"
+                label="Password"
+                placeholder="Enter your Password"
+              />
+              <SubmitButton isSubmitting={formik.isSubmitting} />
+            </VStack>
+          </Form>
+        )}
       </Formik>
     </div>
   );
