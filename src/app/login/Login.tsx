@@ -4,9 +4,9 @@ import React from "react";
 
 const Login = () => {
   return (
-    <Container centerContent bg="slategrey" gap="20px">
+    <Container centerContent gap="20px">
       <Box
-        m="10px 0 0 0"
+        m="20px 0 0 0"
         w="100%"
         display="flex"
         justifyContent="center"
