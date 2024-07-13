@@ -14,6 +14,8 @@ import {
   Input,
 } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
+import {instance as ChatClient} from '@/axios/chat'
+import generateMessage from "@/utils/messageCheck";
 
 interface Props {
   isOpen: boolean;
@@ -22,11 +24,27 @@ interface Props {
 
 const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
   const [user, setUser] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSearch = async (user: string) => {
     if (!user || user == "") {
       displayToast(false, "Required User Name");
+      return;
     }
+
+
+    try {
+      setLoading(true);
+      const response = await ChatClient.get(`/searchuser/${user}`)
+      // console.log(response.data);
+    } catch (error:any) {
+      // console.log(error.response.data);
+      displayToast(false, generateMessage(error.response));
+    }finally{
+      setLoading(false);
+      setUser("");
+    }
+
   };
 
   return (
@@ -42,8 +60,9 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
               placeholder="Enter user name"
               size="sm"
               onChange={(e) => setUser(e.target.value)}
+              value={user}
             />
-            <Button size="sm" onClick={() => handleSearch(user)}>
+            <Button size="sm" onClick={() => handleSearch(user)} isLoading={loading}>
               Go
             </Button>
           </Flex>
