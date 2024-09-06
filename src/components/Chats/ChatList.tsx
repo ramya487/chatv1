@@ -1,0 +1,81 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { Box, Button, Text } from "@chakra-ui/react";
+import { AddIcon } from "@chakra-ui/icons";
+import ChatListItem from "../ListItems/ChatListItem";
+
+import useChatStore from "@/store/chatStore";
+
+import { instance as ChatsClient } from "@/axios/chat";
+import displayToast from "@/utils/displayToast";
+import generateMessage from "@/utils/messageCheck";
+import ClipLoader from "react-spinners/ClipLoader";
+
+const ChatList = () => {
+  const { chats, setChats } = useChatStore();
+
+  const [loading, setLoading] = useState(false);
+
+  const fetchChats = async () => {
+    try {
+      setLoading(true);
+      const response = await ChatsClient.get("/fetchchats");
+      setChats(response.data.data);
+    } catch (error: any) {
+      displayToast(false, generateMessage(error.response));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchChats();
+  }, []);
+
+  return (
+    <Box>
+      <Box
+        width="25%"
+        marginTop="10px"
+        backgroundColor="white"
+        padding="20px"
+        display="flex"
+        flexDirection="column"
+        rounded="5px"
+      >
+        <Box display="flex" justifyContent="space-between" alignItems="center">
+          <Text fontSize="md">My Chats</Text>
+          <Button
+            display="flex"
+            justifyContent="center"
+            alignItems="center"
+            gap="10px"
+          >
+            <Box fontSize="xs">Create Group Chat</Box>{" "}
+            <AddIcon boxSize="13px" />
+          </Button>
+        </Box>
+        <Box
+          display="flex"
+          flexDirection="column"
+          gap="10px"
+          marginY="10px"
+          justifyContent="center"
+          alignItems="center"
+        >
+          {loading ? (
+            <Box marginTop="25px">
+              <ClipLoader size="25px" color="#a0aec0" />
+            </Box>
+          ) : (
+            chats.map((item) => <ChatListItem item={item} />)
+          )}
+        </Box>
+      </Box>
+      <Box></Box>
+    </Box>
+  );
+};
+
+export default ChatList;
