@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={jet.className}>
+      <body className={`${jet.className} imgB`}>
         <Providers>
           <Toaster
             position="bottom-center"
