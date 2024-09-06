@@ -40,13 +40,16 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
     }
     try {
       setLoading(true);
-      const { data } = await ChatClient.get(`/searchuser/${user}`);
+      const { data } = await ChatClient.get("/searchuser", {
+        params: {
+          user, // query params
+        }
+      });
 
       if (data.data.length == 0) setUserListEmpty(true);
       setUserList(data.data);
       
     } catch (error: any) {
-      // console.log(error.response.data);
       displayToast(false, generateMessage(error.response));
     } finally {
       setLoading(false);
