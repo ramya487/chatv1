@@ -11,9 +11,9 @@ interface ProfileState {
   setProfile: (profile: ProfileObjectState) => void;
 }
 
-const useChatStore = create<ProfileState>()((set) => ({
+const useProfileStore = create<ProfileState>()((set) => ({
   profile: {},
   setProfile: (profileObject) => set((state) => ({ profile: profileObject })),
 }));
 
-export default useChatStore;
+export default useProfileStore;
