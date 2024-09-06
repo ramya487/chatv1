@@ -1,0 +1,19 @@
+import { create } from "zustand";
+
+interface ProfileObjectState {
+  username?: string;
+  email?: string;
+  id?: string;
+}
+
+interface ProfileState {
+  profile: ProfileObjectState;
+  setProfile: (profile: ProfileObjectState) => void;
+}
+
+const useChatStore = create<ProfileState>()((set) => ({
+  profile: {},
+  setProfile: (profileObject) => set((state) => ({ profile: profileObject })),
+}));
+
+export default useChatStore;
