@@ -34,7 +34,6 @@ const ChatList = () => {
   }, []);
 
   return (
-    <Box>
       <Box
         width="25%"
         marginTop="10px"
@@ -43,6 +42,7 @@ const ChatList = () => {
         display="flex"
         flexDirection="column"
         rounded="5px"
+        flex={1}
       >
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Text fontSize="md">My Chats</Text>
@@ -73,8 +73,6 @@ const ChatList = () => {
           )}
         </Box>
       </Box>
-      <Box></Box>
-    </Box>
   );
 };
 
