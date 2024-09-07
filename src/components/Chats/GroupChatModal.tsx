@@ -20,25 +20,34 @@ import generateMessage from "@/utils/messageCheck";
 import GroupModalListItem from "../ListItems/GroupModalListItem";
 import UserBadge from "../ListItems/UserBadge";
 import useMiscStore from "@/store/miscStore";
+import useChatStore from "@/store/chatStore";
 
 interface Props {
   children: JSX.Element;
 }
 
 const GroupChatModal: React.FC<Props> = ({ children }) => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
 
   // miscStore
-  const { selectedMembers, deleteSelectedMember } = useMiscStore();
-
-  const [loading, setLoading] = useState(false);
+  const { selectedMembers, deleteSelectedMember, clearSelectedMembers } = useMiscStore();
+  const { addChat } = useChatStore();
 
   // controlled input states
   const [name, setName] = useState("");
   const [user, setUser] = useState("");
 
+  // modal
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const handleModalClose = () => {
+    clearSelectedMembers();
+    setName("");
+    setUser("");
+    onClose();
+  };
+
   const [usersList, setUsersList] = useState([]);
 
+  const [loading, setLoading] = useState(false);
   const fetchChats = async () => {
     try {
       setLoading(true);
@@ -61,13 +70,33 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
 
   const handleDelete = (id: string) => {
     deleteSelectedMember(id);
-  }
+  };
+
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    try {
+      setSubmitting(true);
+      const membersIdArray = selectedMembers.map((item) => item._id);
+      const response = await ChatClient.post("/creategroup", {
+        name,
+        users: membersIdArray,
+      });
+      displayToast(true, response.data.message);
+      addChat(response.data.data);
+    } catch (error: any) {
+      displayToast(false, generateMessage(error.response));
+    } finally {
+      setSubmitting(false);
+      handleModalClose();
+    }
+  };
 
   return (
     <>
       <span onClick={onOpen}>{children}</span>
 
-      <Modal isOpen={isOpen} onClose={onClose} isCentered={true} size="md">
+      <Modal isOpen={isOpen} onClose={handleModalClose} isCentered={true} size="md">
         <ModalOverlay />
         <ModalContent>
           <ModalHeader display="flex" justifyContent="center">
@@ -79,14 +108,23 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
               placeholder="Enter Group Name"
               size="sm"
               onChange={(e) => setName(e.target.value)}
+              value={name}
             />
-            {selectedMembers.length > 0 && <Box display="flex" gap={2} flexWrap="wrap">
-              {selectedMembers.map(item => <UserBadge name={item.name} handleDelete={() => handleDelete(item._id)} />)}
-            </Box>}
+            {selectedMembers.length > 0 && (
+              <Box display="flex" gap={2} flexWrap="wrap">
+                {selectedMembers.map((item) => (
+                  <UserBadge
+                    name={item.name}
+                    handleDelete={() => handleDelete(item._id)}
+                  />
+                ))}
+              </Box>
+            )}
             <Input
               placeholder="Search User"
               size="sm"
               onChange={(e) => setUser(e.target.value)}
+              value={user}
             />
             <Box
               height="230px"
@@ -109,9 +147,10 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
             <Button
               colorScheme="gray"
               mr={3}
-              onClick={onClose}
+              onClick={handleSubmit}
               size="xs"
               padding="15px"
+              isLoading={submitting}
             >
               Create Chat
             </Button>
