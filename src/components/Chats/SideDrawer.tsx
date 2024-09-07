@@ -35,6 +35,7 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
   // sideDrawer
   const handleSideDrawerClose = () => {
     setUserList([]);
+    setUserListEmpty(false);
     onClose();
   }
 
