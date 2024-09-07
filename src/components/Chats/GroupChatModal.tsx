@@ -1,0 +1,123 @@
+"use client";
+
+import { Box, Button, Text, useDisclosure } from "@chakra-ui/react";
+import React, { useEffect, useState } from "react";
+import { instance as ChatClient } from "@/axios/chat";
+
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+} from "@chakra-ui/react";
+
+import { Input } from "@chakra-ui/react";
+import displayToast from "@/utils/displayToast";
+import generateMessage from "@/utils/messageCheck";
+import GroupModalListItem from "../ListItems/GroupModalListItem";
+import UserBadge from "../ListItems/UserBadge";
+import useMiscStore from "@/store/miscStore";
+
+interface Props {
+  children: JSX.Element;
+}
+
+const GroupChatModal: React.FC<Props> = ({ children }) => {
+  const { isOpen, onOpen, onClose } = useDisclosure();
+
+  // miscStore
+  const { selectedMembers } = useMiscStore();
+
+  const [loading, setLoading] = useState(false);
+
+  // controlled input states
+  const [name, setName] = useState("");
+  const [user, setUser] = useState("");
+
+  const [usersList, setUsersList] = useState([]);
+
+  const fetchChats = async () => {
+    try {
+      setLoading(true);
+      const response = await ChatClient.get("/searchuser", {
+        params: {
+          user,
+        },
+      });
+      setUsersList(response.data.data);
+    } catch (error: any) {
+      displayToast(false, generateMessage(error.response));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchChats();
+  }, [user]);
+
+  const handleDelete = () => {}
+
+  return (
+    <>
+      <span onClick={onOpen}>{children}</span>
+
+      <Modal isOpen={isOpen} onClose={onClose} isCentered={true} size="md">
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader display="flex" justifyContent="center">
+            <Text fontSize="md">Create Group Chat</Text>
+          </ModalHeader>
+          <ModalCloseButton />
+          <ModalBody display="flex" flexDirection="column" gap="10px">
+            <Input
+              placeholder="Enter Group Name"
+              size="sm"
+              onChange={(e) => setName(e.target.value)}
+            />
+            {selectedMembers.length > 0 && <Box display="flex" gap={2} flexWrap="wrap">
+              {selectedMembers.map(item => <UserBadge name={item.name} handleDelete={handleDelete} />)}
+            </Box>}
+            <Input
+              placeholder="Search User"
+              size="sm"
+              onChange={(e) => setUser(e.target.value)}
+            />
+            <Box
+              height="230px"
+              display="flex"
+              flexDirection="column"
+              gap="3px"
+              overflowY="auto"
+              alignItems="center"
+              padding={2}
+            >
+              {usersList.length == 0 ? (
+                <>No Users</>
+              ) : (
+                usersList.map((item: any) => <GroupModalListItem item={item} />)
+              )}
+            </Box>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button
+              colorScheme="gray"
+              mr={3}
+              onClick={onClose}
+              size="xs"
+              padding="15px"
+            >
+              Create Chat
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+    </>
+  );
+};
+
+export default GroupChatModal;

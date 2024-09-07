@@ -1,0 +1,13 @@
+import { create } from 'zustand'
+
+interface MiscState {
+    selectedMembers: Array<any>;
+    setSelectedMembers: (user: any) => void
+}
+
+const useMiscStore = create<MiscState>()((set) => ({
+    selectedMembers: [], // create group chat - modal -> selected members
+    setSelectedMembers: (user) => set((state) => ({selectedMembers: [...state.selectedMembers, user]}))
+}))
+
+export default useMiscStore;
