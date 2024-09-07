@@ -32,6 +32,12 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
   const [userList, setUserList] = useState([]);
   const [userListEmpty, setUserListEmpty] = useState(false);
 
+  // sideDrawer
+  const handleSideDrawerClose = () => {
+    setUserList([]);
+    onClose();
+  }
+
   const handleSearch = async (user: string) => {
     setUserListEmpty(false);
     if (!user || user == "") {
@@ -59,7 +65,7 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
 
 
   return (
-    <Drawer isOpen={isOpen} placement="left" onClose={onClose}>
+    <Drawer isOpen={isOpen} placement="left" onClose={handleSideDrawerClose}>
       <DrawerOverlay />
       <DrawerContent>
         <DrawerCloseButton />
