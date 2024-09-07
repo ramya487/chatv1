@@ -29,7 +29,7 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   // miscStore
-  const { selectedMembers } = useMiscStore();
+  const { selectedMembers, deleteSelectedMember } = useMiscStore();
 
   const [loading, setLoading] = useState(false);
 
@@ -59,7 +59,9 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
     fetchChats();
   }, [user]);
 
-  const handleDelete = () => {}
+  const handleDelete = (id: string) => {
+    deleteSelectedMember(id);
+  }
 
   return (
     <>
@@ -79,7 +81,7 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
               onChange={(e) => setName(e.target.value)}
             />
             {selectedMembers.length > 0 && <Box display="flex" gap={2} flexWrap="wrap">
-              {selectedMembers.map(item => <UserBadge name={item.name} handleDelete={handleDelete} />)}
+              {selectedMembers.map(item => <UserBadge name={item.name} handleDelete={() => handleDelete(item._id)} />)}
             </Box>}
             <Input
               placeholder="Search User"
