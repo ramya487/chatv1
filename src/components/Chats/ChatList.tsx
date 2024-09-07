@@ -11,6 +11,7 @@ import { instance as ChatsClient } from "@/axios/chat";
 import displayToast from "@/utils/displayToast";
 import generateMessage from "@/utils/messageCheck";
 import ClipLoader from "react-spinners/ClipLoader";
+import GroupChatModal from "./GroupChatModal";
 
 const ChatList = () => {
   const { chats, setChats } = useChatStore();
@@ -34,18 +35,19 @@ const ChatList = () => {
   }, []);
 
   return (
-      <Box
-        width="25%"
-        marginTop="10px"
-        backgroundColor="white"
-        padding="20px"
-        display="flex"
-        flexDirection="column"
-        rounded="5px"
-        flex={1}
-      >
-        <Box display="flex" justifyContent="space-between" alignItems="center">
-          <Text fontSize="md">My Chats</Text>
+    <Box
+      width="25%"
+      marginTop="10px"
+      backgroundColor="white"
+      padding="20px"
+      display="flex"
+      flexDirection="column"
+      rounded="5px"
+      flex={1}
+    >
+      <Box display="flex" justifyContent="space-between" alignItems="center">
+        <Text fontSize="md">My Chats</Text>
+        <GroupChatModal>
           <Button
             display="flex"
             justifyContent="center"
@@ -55,24 +57,25 @@ const ChatList = () => {
             <Box fontSize="xs">Create Group Chat</Box>{" "}
             <AddIcon boxSize="13px" />
           </Button>
-        </Box>
-        <Box
-          display="flex"
-          flexDirection="column"
-          gap="10px"
-          marginY="10px"
-          justifyContent="center"
-          alignItems="center"
-        >
-          {loading ? (
-            <Box marginTop="25px">
-              <ClipLoader size="25px" color="#a0aec0" />
-            </Box>
-          ) : (
-            chats.map((item) => <ChatListItem item={item} />)
-          )}
-        </Box>
+        </GroupChatModal>
       </Box>
+      <Box
+        display="flex"
+        flexDirection="column"
+        gap="10px"
+        marginY="10px"
+        justifyContent="center"
+        alignItems="center"
+      >
+        {loading ? (
+          <Box marginTop="25px">
+            <ClipLoader size="25px" color="#a0aec0" />
+          </Box>
+        ) : (
+          chats.map((item) => <ChatListItem item={item} />)
+        )}
+      </Box>
+    </Box>
   );
 };
 

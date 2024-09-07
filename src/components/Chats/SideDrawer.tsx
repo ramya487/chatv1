@@ -32,6 +32,13 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
   const [userList, setUserList] = useState([]);
   const [userListEmpty, setUserListEmpty] = useState(false);
 
+  // sideDrawer
+  const handleSideDrawerClose = () => {
+    setUserList([]);
+    setUserListEmpty(false);
+    onClose();
+  }
+
   const handleSearch = async (user: string) => {
     setUserListEmpty(false);
     if (!user || user == "") {
@@ -40,13 +47,16 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
     }
     try {
       setLoading(true);
-      const { data } = await ChatClient.get(`/searchuser/${user}`);
+      const { data } = await ChatClient.get("/searchuser", {
+        params: {
+          user, // query params
+        }
+      });
 
       if (data.data.length == 0) setUserListEmpty(true);
       setUserList(data.data);
       
     } catch (error: any) {
-      // console.log(error.response.data);
       displayToast(false, generateMessage(error.response));
     } finally {
       setLoading(false);
@@ -56,7 +66,7 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
 
 
   return (
-    <Drawer isOpen={isOpen} placement="left" onClose={onClose}>
+    <Drawer isOpen={isOpen} placement="left" onClose={handleSideDrawerClose}>
       <DrawerOverlay />
       <DrawerContent>
         <DrawerCloseButton />
