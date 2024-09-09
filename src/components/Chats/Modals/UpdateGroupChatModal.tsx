@@ -32,10 +32,6 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
     setGroupName(chatName);
   }, [chatName]); // setGroupName when the chatName gets updated from "" -> value
 
-  useEffect(() => {
-    console.log("groupName: ", groupName);
-  });
-
   return (
     <>
       <span onClick={onOpen}>{children}</span>
