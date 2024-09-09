@@ -17,8 +17,8 @@ import {
 import { Input } from "@chakra-ui/react";
 import displayToast from "@/utils/displayToast";
 import generateMessage from "@/utils/messageCheck";
-import GroupModalListItem from "../ListItems/GroupModalListItem";
-import UserBadge from "../ListItems/UserBadge";
+import GroupModalListItem from "@/components/ListItems/GroupModalListItem";
+import UserBadge from "@/components/ListItems/UserBadge";
 import useMiscStore from "@/store/miscStore";
 import useChatStore from "@/store/chatStore";
 
