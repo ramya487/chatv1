@@ -41,7 +41,7 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
 
 
   // chatStore
-  const { selectedChat, setSelectedChat } = useChatStore();
+  const { selectedChat, setSelectedChat, updateChats } = useChatStore();
 
 
   useEffect(() => {
@@ -59,6 +59,7 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
       });
       setSelectedChat(response.data.data);
       displayToast(true, response.data.message);
+      updateChats(response.data.data);
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
     }finally{
