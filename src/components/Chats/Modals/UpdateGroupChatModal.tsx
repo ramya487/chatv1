@@ -11,6 +11,8 @@ import {
   Button,
   Box,
   Input,
+  FormControl,
+  FormErrorMessage,
 } from "@chakra-ui/react";
 import UpdateGroupTab from "../Tab_Contents/UpdateGroupTab";
 
@@ -33,46 +35,60 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
   const [rename, setRename] = useState(false); // boolean
   const [groupName, setGroupName] = useState(""); // string
 
-  const handleModalClose = () =>{
+  const handleModalClose = () => {
     setRename(false);
     setGroupName(chatName);
     onClose();
-  }
-
+  };
 
   // chatStore
   const { selectedChat, setSelectedChat, updateChats } = useChatStore();
-
 
   useEffect(() => {
     setGroupName(chatName);
   }, [chatName]); // setGroupName when the chatName gets updated from "" -> value
 
-
   const [submitting, setSubmitting] = useState(false);
   const handleSubmit = async () => {
+    if (groupName == ""){
+      setIsError(true);
+      return;
+    }
     try {
       setSubmitting(true);
       const response = await ChatInstance.put("/renamegroup", {
         chatId: selectedChat._id,
-        chatName: groupName
+        chatName: groupName,
       });
       setSelectedChat(response.data.data);
       displayToast(true, response.data.message);
       updateChats(response.data.data);
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
-    }finally{
+    } finally {
       setSubmitting(false);
       setRename(false);
     }
+  };
+
+  const [isError, setIsError] = useState(false);
+
+  const handleNameChange = (e: any) => { // update the type of event
+    setGroupName(e.target.value);
+    if (e.target.value !== "") setIsError(false);
+    else setIsError(true);
   };
 
   return (
     <>
       <span onClick={onOpen}>{children}</span>
 
-      <Modal isOpen={isOpen} onClose={handleModalClose} isCentered={true} size="md">
+      <Modal
+        isOpen={isOpen}
+        onClose={handleModalClose}
+        isCentered={true}
+        size="md"
+      >
         <ModalOverlay />
         <ModalContent>
           <ModalHeader fontSize="md">
@@ -87,14 +103,21 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
                 />
               </Box>
             ) : (
-              <Box display="flex" gap={2} alignItems="center">
-                <Input
-                  size="sm"
-                  type="text"
-                  width="75%"
-                  value={groupName}
-                  onChange={(e) => setGroupName(e.target.value)}
-                />
+              <FormControl
+                display="flex"
+                gap={2}
+                alignItems="center"
+                isInvalid={isError}
+              >
+                <Box display="flex" flexDirection="column" width="75%">
+                  <Input
+                    size="sm"
+                    type="text"
+                    value={groupName}
+                    onChange={handleNameChange}
+                  />
+                  <FormErrorMessage fontSize="9px">Required</FormErrorMessage>
+                </Box>
                 <IconButton
                   aria-label="Submit Name"
                   icon={<CheckIcon />}
@@ -102,7 +125,7 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
                   onClick={handleSubmit}
                   isLoading={submitting}
                 />
-              </Box>
+              </FormControl>
             )}
           </ModalHeader>
           <ModalCloseButton />
