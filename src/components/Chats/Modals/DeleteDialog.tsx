@@ -10,16 +10,39 @@ import {
   useDisclosure,
   Button,
 } from "@chakra-ui/react";
+import { instance as ChatInstance } from "@/axios/chat";
+import useChatStore from "@/store/chatStore";
+import displayToast from "@/utils/displayToast";
+import generateMessage from "@/utils/messageCheck";
 
 interface Props {
   children: JSX.Element;
   member: string;
   groupName: string;
+  memId: string;
 }
 
-const DeleteDialog: React.FC<Props> = ({ children, member, groupName }) => {
+const DeleteDialog: React.FC<Props> = ({ children, member, groupName, memId }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const cancelRef = useRef(null);
+
+  // chatStore
+  const {selectedChat, updateChats} = useChatStore();
+
+  const handleDelete = async () => {
+    try {
+        const response = await ChatInstance.put("/removefromgroup", {
+            chatId: selectedChat._id,
+            userId: memId
+        })
+        
+        displayToast(true, response.data.message);
+    } catch (error: any) {
+        displayToast(false, generateMessage(error.response));
+    }finally {
+        onClose();
+    }
+  }
 
   return (
     <>
@@ -48,7 +71,7 @@ const DeleteDialog: React.FC<Props> = ({ children, member, groupName }) => {
               <Button ref={cancelRef} onClick={onClose} fontSize="xs" size="sm">
                 Cancel
               </Button>
-              <Button colorScheme="red" onClick={onClose} fontSize="xs" ml={3} size="sm">
+              <Button colorScheme="red" onClick={handleDelete} fontSize="xs" ml={3} size="sm">
                 Delete
               </Button>
             </AlertDialogFooter>

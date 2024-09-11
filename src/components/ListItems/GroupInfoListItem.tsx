@@ -6,21 +6,20 @@ import DeleteDialog from "../Chats/Modals/DeleteDialog";
 import useChatStore from "@/store/chatStore";
 
 interface Props {
-  name: string;
-  email: string;
+  item: any;
 }
 
-const GroupInfoListItem: React.FC<Props> = ({ name, email }) => {
+const GroupInfoListItem: React.FC<Props> = ({ item }) => {
   const { selectedChat } = useChatStore();
   return (
     <HStack spacing={3} padding={2} rounded={6} width="100%">
       <Avatar src="" size="sm" />
       <VStack align="left" spacing={1}>
-        <Text fontSize="xs">{name}</Text>
-        <Text fontSize="xs">{email}</Text>
+        <Text fontSize="xs">{item.name}</Text>
+        <Text fontSize="xs">{item.email}</Text>
       </VStack>
       <Spacer />
-      <DeleteDialog member={name} groupName={selectedChat.chatName}>
+      <DeleteDialog member={item.name} groupName={selectedChat.chatName} memId={item._id}>
         <IconButton
           aria-label="close button"
           size="xs"

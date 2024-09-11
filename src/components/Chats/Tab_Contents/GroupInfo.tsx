@@ -24,7 +24,7 @@ const GroupInfo = () => {
         paddingY={2}
         paddingRight={2}
       >
-        {groupMembers.map((item: any) => <GroupInfoListItem name={item.name} email={item.email} />)}
+        {groupMembers.map((item: any) => <GroupInfoListItem item={item} />)}
       </Box>
     </Box>
   );
