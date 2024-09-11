@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AlertDialog,
   AlertDialogBody,
@@ -11,6 +11,10 @@ import {
   Button,
 } from "@chakra-ui/react";
 import useChatStore from "@/store/chatStore";
+import useProfileStore from "@/store/profileStore";
+import { instance as ChatInstance } from "@/axios/chat";
+import displayToast from "@/utils/displayToast";
+import generateMessage from "@/utils/messageCheck";
 
 interface Props {
   children: JSX.Element;
@@ -20,9 +24,27 @@ const ExitGroupDialog: React.FC<Props> = ({ children }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const cancelRef = React.useRef(null);
 
-
   // chatStore
   const { selectedChat } = useChatStore();
+  const { profile } = useProfileStore();
+
+  const [loading, setLoading] = useState(false);
+  const handleExit = async () => {
+    setLoading(true);
+    try {
+        const response = await ChatInstance.put("/removefromgroup", {
+            chatId: selectedChat._id,
+            userId: profile.id
+        })
+        
+        displayToast(true, response.data.message);
+    } catch (error: any) {
+        displayToast(false, generateMessage(error.response));
+    }finally{
+        onClose();
+        setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -41,13 +63,22 @@ const ExitGroupDialog: React.FC<Props> = ({ children }) => {
               Exit Group?
             </AlertDialogHeader>
 
-            <AlertDialogBody fontSize="xs">Are you sure to exit group "{selectedChat.chatName}" ?</AlertDialogBody>
+            <AlertDialogBody fontSize="xs">
+              Are you sure to exit group "{selectedChat.chatName}" ?
+            </AlertDialogBody>
 
             <AlertDialogFooter>
               <Button ref={cancelRef} onClick={onClose} size="sm" fontSize="xs">
                 Cancel
               </Button>
-              <Button colorScheme="red" onClick={onClose} ml={3} size="sm" fontSize="xs">
+              <Button
+                colorScheme="red"
+                onClick={handleExit}
+                ml={3}
+                size="sm"
+                fontSize="xs"
+                isLoading={loading}
+              >
                 Exit
               </Button>
             </AlertDialogFooter>
