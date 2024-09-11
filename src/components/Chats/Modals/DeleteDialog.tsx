@@ -27,7 +27,7 @@ const DeleteDialog: React.FC<Props> = ({ children, member, groupName, memId }) =
   const cancelRef = useRef(null);
 
   // chatStore
-  const {selectedChat, updateChats} = useChatStore();
+  const {selectedChat, updateChats, setSelectedChat} = useChatStore();
 
   const handleDelete = async () => {
     try {
@@ -35,7 +35,8 @@ const DeleteDialog: React.FC<Props> = ({ children, member, groupName, memId }) =
             chatId: selectedChat._id,
             userId: memId
         })
-        
+        updateChats(response.data.data);
+        setSelectedChat(response.data.data);
         displayToast(true, response.data.message);
     } catch (error: any) {
         displayToast(false, generateMessage(error.response));
