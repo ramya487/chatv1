@@ -7,6 +7,7 @@ interface ChatState {
     selectedChat: boolean | any;
     setSelectedChat: (chat: any) => void;
     updateChats: (updatedChat: any) => void;
+    removeChat: (chatId: string) => void;
 }
 
 const useChatStore = create<ChatState>()((set) => ({
@@ -21,7 +22,11 @@ const useChatStore = create<ChatState>()((set) => ({
             else return updatedChat;
         }) // iterating and replacing the old chat with the updated chat in the same location
         return ({chats: updatedChats})
-    }) // when a group is renamed the chats is updated: param - updated chat
+    }), // when a group is renamed the chats is updated: param - updated chat
+    removeChat: (chatId) => set((state) => {
+        const updatedChats = state.chats.filter((item) => item._id !== chatId) // removal of the particular chat (group) after exiting
+        return ({chats: updatedChats})
+    })
 }))
 
 export default useChatStore;

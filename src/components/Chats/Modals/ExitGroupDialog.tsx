@@ -25,24 +25,25 @@ const ExitGroupDialog: React.FC<Props> = ({ children }) => {
   const cancelRef = React.useRef(null);
 
   // chatStore
-  const { selectedChat } = useChatStore();
+  const { selectedChat, setSelectedChat, removeChat } = useChatStore();
   const { profile } = useProfileStore();
 
   const [loading, setLoading] = useState(false);
-  const handleExit = async () => {
+  const handleExit = async (chatId: string) => {
     setLoading(true);
     try {
-        const response = await ChatInstance.put("/removefromgroup", {
-            chatId: selectedChat._id,
-            userId: profile.id
-        })
-        
-        displayToast(true, response.data.message);
+      const response = await ChatInstance.put("/removefromgroup", {
+        chatId: selectedChat._id,
+        userId: profile.id,
+      });
+      setSelectedChat(false);
+      removeChat(chatId);
+      displayToast(true, "Group exit successful");
     } catch (error: any) {
-        displayToast(false, generateMessage(error.response));
-    }finally{
-        onClose();
-        setLoading(false);
+      displayToast(false, generateMessage(error.response));
+    } finally {
+      onClose();
+      setLoading(false);
     }
   };
 
@@ -73,7 +74,7 @@ const ExitGroupDialog: React.FC<Props> = ({ children }) => {
               </Button>
               <Button
                 colorScheme="red"
-                onClick={handleExit}
+                onClick={() => handleExit(selectedChat._id)}
                 ml={3}
                 size="sm"
                 fontSize="xs"
