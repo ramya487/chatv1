@@ -24,6 +24,7 @@ import useChatStore from "@/store/chatStore";
 import { instance as ChatInstance } from "@/axios/chat";
 import displayToast from "@/utils/displayToast";
 import generateMessage from "@/utils/messageCheck";
+import useMiscStore from "@/store/miscStore";
 
 interface Props {
   children: JSX.Element;
@@ -35,9 +36,13 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
   const [rename, setRename] = useState(false); // boolean
   const [groupName, setGroupName] = useState(""); // string
 
+  // miscStore
+  const { clearNewMembers } = useMiscStore();
+
   const handleModalClose = () => {
     setRename(false);
     setGroupName(chatName);
+    clearNewMembers();
     onClose();
   };
 
@@ -50,7 +55,7 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
 
   const [submitting, setSubmitting] = useState(false);
   const handleSubmit = async () => {
-    if (groupName == ""){
+    if (groupName == "") {
       setIsError(true);
       return;
     }
@@ -73,7 +78,8 @@ const UpdateGroupChatModal: React.FC<Props> = ({ children, chatName }) => {
 
   const [isError, setIsError] = useState(false);
 
-  const handleNameChange = (e: any) => { // update the type of event
+  const handleNameChange = (e: any) => {
+    // update the type of event
     setGroupName(e.target.value);
     if (e.target.value !== "") setIsError(false);
     else setIsError(true);
