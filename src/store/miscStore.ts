@@ -8,6 +8,7 @@ interface MiscState {
     newMembers: Array<any>;
     setNewMembers: (user: any) => void;
     deleteNewMember: (id: string) => void;
+    clearNewMembers: () => void;
 }
 
 const useMiscStore = create<MiscState>()((set) => ({
@@ -18,7 +19,8 @@ const useMiscStore = create<MiscState>()((set) => ({
 
     newMembers: [], // update group chat - modal -> add new members - selected members
     setNewMembers: (user) => set((state) => ({newMembers: [...state.newMembers, user]})),
-    deleteNewMember: (id) => set((state) => ({newMembers: state.newMembers.filter(item => item._id != id)}))
+    deleteNewMember: (id) => set((state) => ({newMembers: state.newMembers.filter(item => item._id != id)})),
+    clearNewMembers: () => set((state) => ({newMembers: []}))
 }))
 
 export default useMiscStore;

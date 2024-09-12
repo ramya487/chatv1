@@ -15,10 +15,10 @@ const AddMembers = () => {
   const [requiredUsers, setRequiredUsers] = useState([]);
 
   // miscStore
-  const { newMembers, setNewMembers, deleteNewMember } = useMiscStore();
+  const { newMembers, setNewMembers, deleteNewMember, clearNewMembers } = useMiscStore();
 
   // chatStore
-  const { selectedChat } = useChatStore();
+  const { selectedChat, setSelectedChat, updateChats } = useChatStore();
 
   const fetchUsers = async () => {
     try {
@@ -84,11 +84,14 @@ const AddMembers = () => {
         chatId: selectedChat._id,
         userIds: newMembers,
       });
-      
+      setSelectedChat(response.data.data);
+      updateChats(response.data.data);
+      displayToast(true, response.data.message);
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
     } finally {
       setSubmitting(false);
+      clearNewMembers();
     }
   };
 
