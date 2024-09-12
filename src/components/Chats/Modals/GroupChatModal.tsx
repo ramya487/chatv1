@@ -29,7 +29,7 @@ interface Props {
 const GroupChatModal: React.FC<Props> = ({ children }) => {
 
   // miscStore
-  const { selectedMembers, deleteSelectedMember, clearSelectedMembers } = useMiscStore();
+  const { selectedMembers, deleteSelectedMember, clearSelectedMembers, setSelectedMembers } = useMiscStore();
   const { addChat } = useChatStore();
 
   // controlled input states
@@ -92,6 +92,16 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
     }
   };
 
+  // handling selection of members to add
+  const handleClick = (item: any) => {
+    const check = selectedMembers.some(element => element._id == item._id) // returns true if condition is true for any element of the array
+    if (!check){
+        setSelectedMembers(item)
+    }else{
+        displayToast(false, "User Already Added");
+    }
+  };
+
   return (
     <>
       <span onClick={onOpen}>{children}</span>
@@ -138,7 +148,7 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
               {usersList.length == 0 ? (
                 <>No Users</>
               ) : (
-                usersList.map((item: any) => <GroupModalListItem item={item} />)
+                usersList.map((item: any) => <GroupModalListItem item={item} handleClick={() => handleClick(item)} />)
               )}
             </Box>
           </ModalBody>
