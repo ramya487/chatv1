@@ -1,6 +1,7 @@
 import React from "react";
 import { Tabs, TabList, TabPanels, Tab, TabPanel } from "@chakra-ui/react";
 import GroupInfo from "./GroupInfo";
+import AddMembers from "./AddMembers";
 
 const UpdateGroupTab = () => {
   return (
@@ -14,7 +15,7 @@ const UpdateGroupTab = () => {
           <GroupInfo />
         </TabPanel>
         <TabPanel>
-          <p>Add Members</p>
+          <AddMembers />
         </TabPanel>
       </TabPanels>
     </Tabs>
