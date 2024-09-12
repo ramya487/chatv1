@@ -77,7 +77,20 @@ const AddMembers = () => {
   };
 
   const [submitting, setSubmitting] = useState(false);
-  const handleSubmit = () => {};
+  const handleSubmit = async () => {
+    try {
+      setSubmitting(true);
+      const response = await ChatInstance.put("/addtogroup", {
+        chatId: selectedChat._id,
+        userIds: newMembers,
+      });
+      
+    } catch (error: any) {
+      displayToast(false, generateMessage(error.response));
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <Box display="flex" flexDirection="column" gap={1}>
