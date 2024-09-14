@@ -8,6 +8,7 @@ import React, { useEffect, useState } from "react";
 import { ViewIcon } from "@chakra-ui/icons";
 import UpdateGroupChatModal from "./Modals/UpdateGroupChatModal";
 import UserProfileModal from "./Modals/UserProfileModal";
+import emailLogic from "@/utils/emailLogic";
 
 const SingleChatBox = () => {
   const { selectedChat } = useChatStore();
@@ -35,7 +36,10 @@ const SingleChatBox = () => {
       );
     } else {
       return (
-        <UserProfileModal name={profile.username as string} email={profile.email as string}>
+        <UserProfileModal
+          name={chatNameLogic(selectedChat, profile) as string}
+          email={emailLogic(selectedChat, profile) as string}
+        >
           <Box padding={2}>
             <ViewIcon
               _hover={{
