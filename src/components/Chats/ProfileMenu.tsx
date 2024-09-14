@@ -1,17 +1,24 @@
-"use client"
+"use client";
 
 import { ChevronDownIcon } from "@chakra-ui/icons";
-import { Avatar, Button, Menu, MenuButton, MenuItem, MenuList } from "@chakra-ui/react";
+import {
+  Button,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuList,
+} from "@chakra-ui/react";
+import Image from "next/image";
 import React from "react";
 
 const ProfileMenu = () => {
   return (
     <Menu>
-      <MenuButton as={Button} rightIcon={<ChevronDownIcon />} size="sm">
-        <Avatar src="" size="sm" />
+      <MenuButton as={Button} size="sm">
+        <Image src="/quote.png" alt="user profile" width={25} height={25} className="rounded-full" />
       </MenuButton>
-      <MenuList>
-        <MenuItem>My Profile</MenuItem>
+      <MenuList fontSize="xs">
+        <MenuItem>Profile</MenuItem>
         <MenuItem>Logout</MenuItem>
       </MenuList>
     </Menu>
