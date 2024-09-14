@@ -7,6 +7,7 @@ import { Box, Text } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
 import { ViewIcon } from "@chakra-ui/icons";
 import UpdateGroupChatModal from "./Modals/UpdateGroupChatModal";
+import UserProfileModal from "./Modals/UserProfileModal";
 
 const SingleChatBox = () => {
   const { selectedChat } = useChatStore();
@@ -16,6 +17,38 @@ const SingleChatBox = () => {
   useEffect(() => {
     if (selectedChat) setChatName(chatNameLogic(selectedChat, profile));
   }, [selectedChat]);
+
+  const modalLogic = () => {
+    if (selectedChat.isGroupChat) {
+      return (
+        <UpdateGroupChatModal chatName={chatName}>
+          <Box padding={2}>
+            <ViewIcon
+              _hover={{
+                color: "gray",
+              }}
+              boxSize={5}
+              cursor="pointer"
+            />
+          </Box>
+        </UpdateGroupChatModal>
+      );
+    } else {
+      return (
+        <UserProfileModal>
+          <Box padding={2}>
+            <ViewIcon
+              _hover={{
+                color: "gray",
+              }}
+              boxSize={5}
+              cursor="pointer"
+            />
+          </Box>
+        </UserProfileModal>
+      );
+    }
+  };
 
   return (
     <Box
@@ -40,17 +73,7 @@ const SingleChatBox = () => {
             alignItems="center"
           >
             <Text> {chatName}</Text>
-            <UpdateGroupChatModal chatName={chatName}>
-              <Box padding={2}>
-                <ViewIcon
-                  _hover={{
-                    color: "gray",
-                  }}
-                  boxSize={5}
-                  cursor="pointer"
-                />
-              </Box>
-            </UpdateGroupChatModal>
+            <>{modalLogic()}</>
           </Box>
           <Box
             flex={1}
