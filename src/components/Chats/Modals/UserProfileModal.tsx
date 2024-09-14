@@ -12,17 +12,15 @@ import {
   Text,
 } from "@chakra-ui/react";
 import Image from "next/image";
-import useProfileStore from "@/store/profileStore";
 
 interface Props {
   children: JSX.Element;
+  name: string;
+  email: string;
 }
 
-const UserProfileModal: React.FC<Props> = ({ children }) => {
+const UserProfileModal: React.FC<Props> = ({ children, name, email }) => {
   const { isOpen, onOpen, onClose } = useDisclosure();
-
-  // profileStore
-  const { profile } = useProfileStore();
 
   return (
     <>
@@ -51,8 +49,8 @@ const UserProfileModal: React.FC<Props> = ({ children }) => {
                 className="rounded-full"
               />
             </Box>
-            <Text>{profile.username}</Text>
-            <Text fontSize="xs">{profile.email}</Text>
+            <Text>{name}</Text>
+            <Text fontSize="xs">{email}</Text>
           </ModalBody>
         </ModalContent>
       </Modal>

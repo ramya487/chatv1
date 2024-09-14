@@ -35,7 +35,7 @@ const SingleChatBox = () => {
       );
     } else {
       return (
-        <UserProfileModal>
+        <UserProfileModal name={profile.username as string} email={profile.email as string}>
           <Box padding={2}>
             <ViewIcon
               _hover={{
