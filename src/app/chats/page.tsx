@@ -8,7 +8,7 @@ const page = () => {
   return (
     <div className="w-full h-screen p-2 flex flex-col">
       <Navbar />
-      <Box display="flex" flex={1} marginTop="10px">
+      <Box display="flex" flex={1} maxHeight="90%" marginTop="10px">
         <ChatList />
         <SingleChatBox />
       </Box>

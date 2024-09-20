@@ -9,6 +9,7 @@ import { ViewIcon } from "@chakra-ui/icons";
 import UpdateGroupChatModal from "./Modals/UpdateGroupChatModal";
 import UserProfileModal from "./Modals/UserProfileModal";
 import emailLogic from "@/utils/emailLogic";
+import ChatSection from "./ChatSection";
 
 const SingleChatBox = () => {
   const { selectedChat } = useChatStore();
@@ -79,12 +80,7 @@ const SingleChatBox = () => {
             <Text> {chatName}</Text>
             <>{modalLogic()}</>
           </Box>
-          <Box
-            flex={1}
-            backgroundColor="#f5f5f5"
-            margin="10px"
-            rounded="5px"
-          ></Box>
+          <ChatSection />
         </>
       ) : (
         <>Select a Chat to start chatting</>
