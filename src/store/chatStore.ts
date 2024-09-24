@@ -8,6 +8,8 @@ interface ChatState {
     setSelectedChat: (chat: any) => void;
     updateChats: (updatedChat: any) => void;
     removeChat: (chatId: string) => void;
+    selectedChatMessages: Array<any>;
+    setSelectedChatMessages: (messages: Array<any>) => void;
 }
 
 const useChatStore = create<ChatState>()((set) => ({
@@ -26,7 +28,10 @@ const useChatStore = create<ChatState>()((set) => ({
     removeChat: (chatId) => set((state) => {
         const updatedChats = state.chats.filter((item) => item._id !== chatId) // removal of the particular chat (group) after exiting
         return ({chats: updatedChats})
-    })
+    }),
+
+    selectedChatMessages: [],
+    setSelectedChatMessages: (messages) => set((state) => ({selectedChatMessages: messages}))
 }))
 
 export default useChatStore;

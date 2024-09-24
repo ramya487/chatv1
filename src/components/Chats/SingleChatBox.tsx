@@ -10,14 +10,38 @@ import UpdateGroupChatModal from "./Modals/UpdateGroupChatModal";
 import UserProfileModal from "./Modals/UserProfileModal";
 import emailLogic from "@/utils/emailLogic";
 import ChatSection from "./ChatSection";
+import displayToast from "@/utils/displayToast";
+import generateMessage from "@/utils/messageCheck";
+import { instance as MessageInstance } from "@/axios/message";
+import { Input } from "@chakra-ui/react";
+import FetchChatsLoader from "./Loaders/FetchChatsLoader";
+
 
 const SingleChatBox = () => {
-  const { selectedChat } = useChatStore();
+  const { selectedChat, setSelectedChatMessages } = useChatStore();
   const { profile } = useProfileStore();
   const [chatName, setChatName] = useState("");
 
+  const [msgContent, setMsgContent] = useState(""); // controlled input
+
+  const [loading, setLoading] = useState(false);
+  const fetchMessages = async () => {
+    try {
+      setLoading(true);
+      const response = await MessageInstance.get(
+        `/fetchmessages/${selectedChat._id}`
+      );
+      setSelectedChatMessages(response.data.data);
+    } catch (error: any) {
+      displayToast(false, generateMessage(error.response));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (selectedChat) setChatName(chatNameLogic(selectedChat, profile));
+    if (selectedChat) fetchMessages();
   }, [selectedChat]);
 
   const modalLogic = () => {
@@ -80,7 +104,21 @@ const SingleChatBox = () => {
             <Text> {chatName}</Text>
             <>{modalLogic()}</>
           </Box>
-          <ChatSection />
+          {loading ? (
+            <FetchChatsLoader />
+          ) : (
+            <>
+              <ChatSection />
+              <Box padding={2}>
+                <Input
+                  placeholder="Enter the message"
+                  size="sm"
+                  rounded={4}
+                  onChange={(e) => setMsgContent(e.target.value)}
+                />
+              </Box>
+            </>
+          )}
         </>
       ) : (
         <>Select a Chat to start chatting</>
