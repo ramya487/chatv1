@@ -17,9 +17,9 @@ const UserBadge: React.FC<any> = ({ name, handleDelete }) => {
       display="flex"
       gap={2}
       borderRadius={3}
-      fontSize="xs"
+      fontSize="10px"
     >
-      <Text fontSize="xs">{name}</Text>
+      <Text fontSize="10px">{name}</Text>
       <Box cursor="pointer" onClick={handleDelete}>
         <CloseIcon boxSize="10px" />
       </Box>

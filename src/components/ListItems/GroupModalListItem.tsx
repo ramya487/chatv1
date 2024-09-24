@@ -6,22 +6,11 @@ import displayToast from "@/utils/displayToast";
 
 interface Props {
   item: any;
+  handleClick: () => void;
 }
 
-const GroupModalListItem: React.FC<Props> = ({ item }) => {
-
-
-  const { selectedMembers, setSelectedMembers } = useMiscStore();
-
-  const handleClick = () => {
-    const check = selectedMembers.some(element => element._id == item._id) // returns true if condition is true for any element of the array
-    if (!check){
-        setSelectedMembers(item)
-    }else{
-        displayToast(false, "User Already Added");
-    }
-  };
-
+const GroupModalListItem: React.FC<Props> = ({ item, handleClick }) => {
+  
   return (
     <Tooltip
       label={item.email}

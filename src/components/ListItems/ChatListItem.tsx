@@ -5,9 +5,10 @@ import chatNameLogic from "@/utils/chatNameLogic";
 
 interface Props {
   item: any;
+  handleClick: () => void;
 }
 
-const ChatListItem: React.FC<Props> = ({ item }) => {
+const ChatListItem: React.FC<Props> = ({ item, handleClick }) => {
   const { profile } = useProfileStore();
   const chatName = chatNameLogic(item, profile);
 
@@ -23,6 +24,7 @@ const ChatListItem: React.FC<Props> = ({ item }) => {
         backgroundColor: "#EEEDEB",
       }}
       width="100%"
+      onClick={handleClick}
     >
       <Text fontSize="sm">{chatName}</Text>
     </Box>
