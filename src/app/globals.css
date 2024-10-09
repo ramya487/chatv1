@@ -3,6 +3,21 @@
 @tailwind utilities;
 
 .imgB {
-    background-image: url('../assets/background.jpg');
-    background-size: cover;
+  background-image: url("../assets/background.jpg");
+  background-size: cover;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 164, 164, 0.281);
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #767575;
+  border-radius: 10px;
 }
