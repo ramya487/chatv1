@@ -10,6 +10,7 @@ interface ChatState {
     removeChat: (chatId: string) => void;
     selectedChatMessages: Array<any>;
     setSelectedChatMessages: (messages: Array<any>) => void;
+    addNewMessage: (message: any) => void;
 }
 
 const useChatStore = create<ChatState>()((set) => ({
@@ -31,7 +32,8 @@ const useChatStore = create<ChatState>()((set) => ({
     }),
 
     selectedChatMessages: [],
-    setSelectedChatMessages: (messages) => set((state) => ({selectedChatMessages: messages}))
+    setSelectedChatMessages: (messages) => set((state) => ({selectedChatMessages: messages})),
+    addNewMessage: (message) => set((state) => ({selectedChatMessages: [...state.selectedChatMessages, message]}) ) 
 }))
 
 export default useChatStore;

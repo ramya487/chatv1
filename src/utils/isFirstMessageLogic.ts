@@ -1,5 +1,5 @@
 const isFirstMessage = (current: any, next: any) => {
-    if (next == null || current.sender != next.sender) return true;
+    if (next == null || current.sender._id != next.sender._id) return true;
     return false;
 }
 

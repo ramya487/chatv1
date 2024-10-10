@@ -14,12 +14,13 @@ import {
   Flex,
   Input,
   Skeleton,
-  Text
+  Text,
 } from "@chakra-ui/react";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { instance as ChatClient } from "@/axios/chat";
 import generateMessage from "@/utils/messageCheck";
 import UserListItem from "../ListItems/UserListItem";
+import useChatStore from "@/store/chatStore";
 
 interface Props {
   isOpen: boolean;
@@ -32,12 +33,16 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
   const [userList, setUserList] = useState([]);
   const [userListEmpty, setUserListEmpty] = useState(false);
 
+  // chat store
+  const { chats, setSelectedChat, addChat } = useChatStore();
+
   // sideDrawer
   const handleSideDrawerClose = () => {
     setUserList([]);
     setUserListEmpty(false);
+    setUser("");
     onClose();
-  }
+  };
 
   const handleSearch = async (user: string) => {
     setUserListEmpty(false);
@@ -50,12 +55,11 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
       const { data } = await ChatClient.get("/searchuser", {
         params: {
           user, // query params
-        }
+        },
       });
 
       if (data.data.length == 0) setUserListEmpty(true);
       setUserList(data.data);
-      
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
     } finally {
@@ -64,6 +68,30 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
     }
   };
 
+  const handleSelect = async (id: string) => {
+    // logic to check if the current user already has a chat with the id
+    var existing = chats.filter(
+      (item: any) =>
+        item.users.some((item2: any) => item2._id == id) &&
+        item.isGroupChat == false
+    ); // returns an array
+
+    if (!(existing.length > 0)) {
+      try {
+        const response = await ChatClient.post("/createchat", {
+          id,
+        });
+        setSelectedChat(response.data.data);
+        addChat(response.data.data);
+      } catch (error: any) {
+        displayToast(false, generateMessage(error.response));
+      }
+    } else {
+      setSelectedChat(existing[0]);
+    }
+
+    handleSideDrawerClose();
+  };
 
   return (
     <Drawer isOpen={isOpen} placement="left" onClose={handleSideDrawerClose}>
@@ -106,7 +134,11 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
                 {userListEmpty && <Text fontSize="xs">No Users</Text>}
                 {userList &&
                   userList.map((item: any) => (
-                    <UserListItem name={item.name} email={item.email} />
+                    <UserListItem
+                      name={item.name}
+                      email={item.email}
+                      handleSelect={() => handleSelect(item._id)}
+                    />
                   ))}
               </div>
             )}

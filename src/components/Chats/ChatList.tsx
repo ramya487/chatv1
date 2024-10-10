@@ -65,9 +65,12 @@ const ChatList = () => {
         display="flex"
         flexDirection="column"
         gap="10px"
-        marginY="10px"
+        marginTop="10px"
         justifyContent="center"
         alignItems="center"
+        overflow="auto"
+        paddingTop={8}
+        paddingRight={1}
       >
         {loading ? (
           <Box marginTop="25px">

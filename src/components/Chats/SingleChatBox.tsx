@@ -15,12 +15,16 @@ import generateMessage from "@/utils/messageCheck";
 import { instance as MessageInstance } from "@/axios/message";
 import { Input } from "@chakra-ui/react";
 import FetchChatsLoader from "./Loaders/FetchChatsLoader";
+import useSocketStore from "@/store/socketStore";
 
 
 const SingleChatBox = () => {
-  const { selectedChat, setSelectedChatMessages } = useChatStore();
+  const { selectedChat, setSelectedChatMessages, addNewMessage } =
+    useChatStore();
   const { profile } = useProfileStore();
   const [chatName, setChatName] = useState("");
+
+  const {socket} = useSocketStore();
 
   const [msgContent, setMsgContent] = useState(""); // controlled input
 
@@ -43,6 +47,30 @@ const SingleChatBox = () => {
     if (selectedChat) setChatName(chatNameLogic(selectedChat, profile));
     if (selectedChat) fetchMessages();
   }, [selectedChat]);
+
+
+  const [sending, setSending] = useState(false);
+  const handleSendMessage = async (e: any) => {
+    // change type
+    if (e.key == "Enter") {
+      try {
+        setSending(true);
+        const response = await MessageInstance.post("/sendmessage", {
+          content: msgContent,
+          chatId: selectedChat._id,
+        });
+
+        const newMsg = response.data.data;
+        addNewMessage(newMsg);
+        setMsgContent("");
+        socket.emit("newMessage", newMsg);
+      } catch (error: any) {
+        displayToast(false, generateMessage(error.response));
+      } finally {
+        setSending(false);
+      }
+    }
+  };
 
   const modalLogic = () => {
     if (selectedChat.isGroupChat) {
@@ -115,6 +143,9 @@ const SingleChatBox = () => {
                   size="sm"
                   rounded={4}
                   onChange={(e) => setMsgContent(e.target.value)}
+                  onKeyDown={handleSendMessage}
+                  value={msgContent}
+                  disabled={sending}
                 />
               </Box>
             </>
