@@ -1,5 +1,5 @@
-const isCurrentUserLogic = (profile: any, userId: string) => {
-    if (profile.id === userId) return true; // note that profile contains info from session object
+const isCurrentUserLogic = (profile: any, sender: any) => {
+    if (profile.id === sender._id) return true; // note that profile contains info from session object
     return false;
 }
 export default isCurrentUserLogic;
