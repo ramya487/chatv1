@@ -15,11 +15,16 @@ import generateMessage from "@/utils/messageCheck";
 import { instance as MessageInstance } from "@/axios/message";
 import { Input } from "@chakra-ui/react";
 import FetchChatsLoader from "./Loaders/FetchChatsLoader";
+import useSocketStore from "@/store/socketStore";
+
 
 const SingleChatBox = () => {
-  const { selectedChat, setSelectedChatMessages, addNewMessage } = useChatStore();
+  const { selectedChat, setSelectedChatMessages, addNewMessage } =
+    useChatStore();
   const { profile } = useProfileStore();
   const [chatName, setChatName] = useState("");
+
+  const {socket} = useSocketStore();
 
   const [msgContent, setMsgContent] = useState(""); // controlled input
 
@@ -43,8 +48,10 @@ const SingleChatBox = () => {
     if (selectedChat) fetchMessages();
   }, [selectedChat]);
 
+
   const [sending, setSending] = useState(false);
-  const handleSendMessage = async (e: any) => { // change type
+  const handleSendMessage = async (e: any) => {
+    // change type
     if (e.key == "Enter") {
       try {
         setSending(true);
@@ -52,11 +59,14 @@ const SingleChatBox = () => {
           content: msgContent,
           chatId: selectedChat._id,
         });
-        addNewMessage(response.data.data);
+
+        const newMsg = response.data.data;
+        addNewMessage(newMsg);
         setMsgContent("");
+        socket.emit("newMessage", newMsg);
       } catch (error: any) {
         displayToast(false, generateMessage(error.response));
-      }finally{
+      } finally {
         setSending(false);
       }
     }
