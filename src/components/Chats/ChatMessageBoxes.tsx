@@ -3,7 +3,11 @@
 import { Box } from "@chakra-ui/react";
 import Image from "next/image";
 
-export const ChatWithoutProfile = () => {
+interface Props {
+  message: any;
+}
+
+export const ChatWithoutProfile: React.FC<Props> = ({ message }) => {
   return (
     <Box
       paddingY={1}
@@ -15,12 +19,12 @@ export const ChatWithoutProfile = () => {
       marginLeft={6}
       className=""
     >
-      hello
+      {message.content}
     </Box>
   );
 };
 
-export const ChatWithProfile = () => {
+export const ChatWithProfile: React.FC<Props> = ({ message }) => {
   return (
     <Box display="flex" gap={1} justifyContent="center" alignItems="center">
       <Image
@@ -38,13 +42,13 @@ export const ChatWithProfile = () => {
         fontSize="xs"
         backgroundColor="white"
       >
-        hello
+        {message.content}
       </Box>
     </Box>
   );
 };
 
-export const CurrentUser = () => {
+export const CurrentUser: React.FC<Props> = ({ message }) => {
   return (
     <Box
       paddingY={1}
@@ -56,7 +60,7 @@ export const CurrentUser = () => {
       marginLeft={6}
       alignSelf="flex-end"
     >
-      hello
+      {message.content}
     </Box>
   );
 };

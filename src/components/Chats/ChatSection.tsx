@@ -28,15 +28,15 @@ const ChatSection = () => {
         overflowY="auto"
       >
         {selectedChatMessages.map((item, index) => {
-          if (isCurrentUserLogic(profile, item.sender)) return <CurrentUser />;
+          if (isCurrentUserLogic(profile, item.sender)) return <CurrentUser message={item} />;
           else if (
             isFirstMessage(
               selectedChatMessages[index],
               selectedChatMessages[index - 1]
             )
           )
-            return <ChatWithProfile />;
-          else return <ChatWithoutProfile />;
+            return <ChatWithProfile message={item} />;
+          else return <ChatWithoutProfile message={item} />;
         })}
       </Box>
   );
