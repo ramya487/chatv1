@@ -29,9 +29,11 @@ const ChatListItem: React.FC<Props> = ({ item, handleClick }) => {
       onClick={handleClick}
     >
       <Text fontSize="sm">{chatName}</Text>
-      <Text fontSize="10px">
-        {senderName}: {item.latestMessage.content}
-      </Text>
+      {senderName && (
+        <Text fontSize="10px">
+          {senderName}: {item.latestMessage.content}
+        </Text>
+      )}
     </Box>
   );
 };
