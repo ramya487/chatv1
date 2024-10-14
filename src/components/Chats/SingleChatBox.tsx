@@ -17,14 +17,17 @@ import { Input } from "@chakra-ui/react";
 import FetchChatsLoader from "./Loaders/FetchChatsLoader";
 import useSocketStore from "@/store/socketStore";
 
-
 const SingleChatBox = () => {
-  const { selectedChat, setSelectedChatMessages, addNewMessage } =
-    useChatStore();
+  const {
+    selectedChat,
+    setSelectedChatMessages,
+    addNewMessage,
+    filterAndAddChat,
+  } = useChatStore();
   const { profile } = useProfileStore();
   const [chatName, setChatName] = useState("");
 
-  const {socket} = useSocketStore();
+  const { socket } = useSocketStore();
 
   const [msgContent, setMsgContent] = useState(""); // controlled input
 
@@ -48,6 +51,19 @@ const SingleChatBox = () => {
     if (selectedChat) fetchMessages();
   }, [selectedChat]);
 
+  const updateLatestMessage = async (msgId: string, chatId: string) => { // need to manage loading state for this
+    try {
+      const response = await MessageInstance.post("/updatelatestmsg", {
+        msgId,
+        chatId,
+      });
+      const updatedChatObject = response.data.data;
+      filterAndAddChat(updatedChatObject);
+      socket.emit("latestMsgUpdate", updatedChatObject);
+    } catch (error: any) {
+      displayToast(false, generateMessage(error.response));
+    }
+  };
 
   const [sending, setSending] = useState(false);
   const handleSendMessage = async (e: any) => {
@@ -64,6 +80,7 @@ const SingleChatBox = () => {
         addNewMessage(newMsg);
         setMsgContent("");
         socket.emit("newMessage", newMsg);
+        updateLatestMessage(newMsg._id, newMsg.chat._id);
       } catch (error: any) {
         displayToast(false, generateMessage(error.response));
       } finally {

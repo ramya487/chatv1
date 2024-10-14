@@ -21,6 +21,7 @@ import { instance as ChatClient } from "@/axios/chat";
 import generateMessage from "@/utils/messageCheck";
 import UserListItem from "../ListItems/UserListItem";
 import useChatStore from "@/store/chatStore";
+import useSocketStore from "@/store/socketStore";
 
 interface Props {
   isOpen: boolean;
@@ -35,6 +36,9 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
 
   // chat store
   const { chats, setSelectedChat, addChat } = useChatStore();
+
+  // socket store
+  const { socket } = useSocketStore();
 
   // sideDrawer
   const handleSideDrawerClose = () => {
@@ -83,6 +87,7 @@ const SideDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
         });
         setSelectedChat(response.data.data);
         addChat(response.data.data);
+        socket.emit("sendChat", response.data.data, id);
       } catch (error: any) {
         displayToast(false, generateMessage(error.response));
       }

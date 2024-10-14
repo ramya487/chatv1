@@ -11,12 +11,17 @@ interface ChatState {
     selectedChatMessages: Array<any>;
     setSelectedChatMessages: (messages: Array<any>) => void;
     addNewMessage: (message: any) => void;
+    filterAndAddChat: (chat: any) => void;
 }
 
 const useChatStore = create<ChatState>()((set) => ({
     chats: [],
     setChats: (chatList) => set((state) => ({chats: chatList})),
     addChat: (chat) => set((state) => ({chats: [...state.chats, chat]})),
+    filterAndAddChat: (chat) => set((state) => {
+        const updatedChats = state.chats.filter(item => item._id !== chat._id); // for updating the order of the chats list after receiving the latest message
+        return ({chats: [chat, ...updatedChats]})
+    }),
     selectedChat: false,
     setSelectedChat: (chat) => set((state) => ({selectedChat: chat})),
     updateChats: (updatedChat) => set((state) => {
