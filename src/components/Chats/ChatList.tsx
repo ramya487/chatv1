@@ -22,7 +22,18 @@ const ChatList = () => {
     try {
       setLoading(true);
       const response = await ChatsClient.get("/fetchchats");
-      setChats(response.data.data);
+      var chats = response.data.data;
+
+      // to arrange the chat list according to the latest message update date/time
+      chats.sort((a: any,b: any) => {
+        if (!a.latestMessage) return 1;
+        if (!b.latestMessage) return -1;
+        const dateA:any = new Date(a.latestMessage.updatedAt);
+        const dateB:any = new Date(b.latestMessage.updatedAt);
+        return (dateA-dateB)<0 ? 1 : -1;
+      })
+
+      setChats(chats);
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
     } finally {
