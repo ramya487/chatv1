@@ -21,6 +21,8 @@ import GroupModalListItem from "@/components/ListItems/GroupModalListItem";
 import UserBadge from "@/components/ListItems/UserBadge";
 import useMiscStore from "@/store/miscStore";
 import useChatStore from "@/store/chatStore";
+import useProfileStore from "@/store/profileStore";
+import useSocketStore from "@/store/socketStore";
 
 interface Props {
   children: JSX.Element;
@@ -31,6 +33,12 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
   // miscStore
   const { selectedMembers, deleteSelectedMember, clearSelectedMembers, setSelectedMembers } = useMiscStore();
   const { addChat } = useChatStore();
+
+  // profile store
+  const { profile } = useProfileStore();
+
+  // socket store
+  const { socket } = useSocketStore();
 
   // controlled input states
   const [name, setName] = useState("");
@@ -84,6 +92,7 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
       });
       displayToast(true, response.data.message);
       addChat(response.data.data);
+      socket.emit("sendChat", response.data.data, profile.id);
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
     } finally {
