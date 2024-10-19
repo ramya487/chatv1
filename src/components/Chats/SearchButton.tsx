@@ -15,11 +15,19 @@ const SearchButton = () => {
           variant="ghost"
           gap="15px"
           size="sm"
-          width="150px"
+          width={{
+            base: "10px",
+            md: "150px",
+            lg: "150px"
+          }}
           onClick={onOpen}
         >
           <Search2Icon />
-          <Text fontSize="sm">Search</Text>
+          <Text fontSize="sm" display={{
+            base: "none",
+            lg: "block",
+            md: "block"
+          }}>Search</Text>
         </Button>
       </Tooltip>
       <SideDrawer isOpen={isOpen} onClose={onClose} />

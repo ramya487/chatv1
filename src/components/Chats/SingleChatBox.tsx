@@ -133,7 +133,10 @@ const SingleChatBox = () => {
 
   return (
     <Box
-      marginLeft="10px"
+      marginLeft={{
+        md: "10px",
+        lg: "10px"
+      }}
       backgroundColor="white"
       flex={1}
       rounded="5px"
