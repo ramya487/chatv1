@@ -77,11 +77,11 @@ const ChatList = () => {
         flexDirection="column"
         gap="10px"
         marginTop="10px"
-        justifyContent="center"
+        justifyContent="flex-start"
         alignItems="center"
-        overflow="auto"
-        paddingTop={8}
         paddingRight={1}
+        maxHeight="95%"
+        overflowY="auto"
       >
         {loading ? (
           <Box marginTop="25px">
