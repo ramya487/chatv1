@@ -51,10 +51,18 @@ const ChatList = () => {
 
   return (
     <Box
-      width="25%"
+      width={{
+        base: "100%",
+        md: "25%",
+        lg: "25%"
+      }}
       backgroundColor="white"
       padding="20px"
-      display="flex"
+      display={{
+        base: `${!selectedChat ? "flex" : "none"}`,
+        md: "flex",
+        lg: "flex"
+      }}
       flexDirection="column"
       rounded="5px"
     >

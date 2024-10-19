@@ -3,7 +3,7 @@
 import useChatStore from "@/store/chatStore";
 import useProfileStore from "@/store/profileStore";
 import chatNameLogic from "@/utils/chatNameLogic";
-import { Box, Text } from "@chakra-ui/react";
+import { Box, IconButton, Text } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
 import { ViewIcon } from "@chakra-ui/icons";
 import UpdateGroupChatModal from "./Modals/UpdateGroupChatModal";
@@ -16,6 +16,7 @@ import { instance as MessageInstance } from "@/axios/message";
 import { Input } from "@chakra-ui/react";
 import FetchChatsLoader from "./Loaders/FetchChatsLoader";
 import useSocketStore from "@/store/socketStore";
+import { ArrowBackIcon } from "@chakra-ui/icons";
 
 const SingleChatBox = () => {
   const {
@@ -23,6 +24,7 @@ const SingleChatBox = () => {
     setSelectedChatMessages,
     addNewMessage,
     filterAndAddChat,
+    setSelectedChat
   } = useChatStore();
   const { profile } = useProfileStore();
   const [chatName, setChatName] = useState("");
@@ -51,7 +53,8 @@ const SingleChatBox = () => {
     if (selectedChat) fetchMessages();
   }, [selectedChat]);
 
-  const updateLatestMessage = async (msgId: string, chatId: string) => { // need to manage loading state for this
+  const updateLatestMessage = async (msgId: string, chatId: string) => {
+    // need to manage loading state for this
     try {
       const response = await MessageInstance.post("/updatelatestmsg", {
         msgId,
@@ -88,6 +91,10 @@ const SingleChatBox = () => {
       }
     }
   };
+
+  const handleBackLogic = () =>{
+    setSelectedChat(false); // todo: handle all the dependant states
+  }
 
   const modalLogic = () => {
     if (selectedChat.isGroupChat) {
@@ -130,7 +137,11 @@ const SingleChatBox = () => {
       backgroundColor="white"
       flex={1}
       rounded="5px"
-      display="flex"
+      display={{
+        base: `${!selectedChat ? "none" : "flex"}`,
+        md: "flex",
+        lg: "flex",
+      }}
       flexDirection="column"
       justifyContent={`${selectedChat ? "none" : "center"}`}
       alignItems={`${selectedChat ? "none" : "center"}`}
@@ -146,7 +157,24 @@ const SingleChatBox = () => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Text> {chatName}</Text>
+            <Text display="flex" gap={3} alignItems="center">
+              <Box
+                display={{
+                  base: "block",
+                  md: "none",
+                  lg: "none",
+                }}
+              >
+                <IconButton
+                  aria-label="Search database"
+                  icon={<ArrowBackIcon boxSize={3} />}
+                  size="sm"
+                  rounded="lg"
+                  onClick={handleBackLogic}
+                />
+              </Box>
+              <Box textAlign="center">{chatName}</Box>
+            </Text>
             <>{modalLogic()}</>
           </Box>
           {loading ? (
