@@ -17,7 +17,6 @@ const ProfileMenu = () => {
   const handleLogout = async () => {
     try {
       const response = await AuthInstance.post("/logout");
-      console.log(response.data);
       router.replace("/login");
     } catch (error: any) {
       displayToast(false, generateMessage(error.reponse));
