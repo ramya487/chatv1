@@ -26,11 +26,11 @@ const ProfileMenu = () => {
     <Menu>
       <MenuButton as={Button} size="sm">
         <Image
-          src="/quote.png" // need to change + set up config
+          src={!profile.pic ? "/avatar.jpg" : profile.pic as string}
           alt="user profile"
           width={25}
           height={25}
-          className="rounded-full"
+          className="rounded-full w-6 h-6"
         />
       </MenuButton>
       <MenuList fontSize="xs">

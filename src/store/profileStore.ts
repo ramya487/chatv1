@@ -4,6 +4,7 @@ interface ProfileObjectState {
   username?: string;
   email?: string;
   id?: string;
+  pic?: string;
 }
 
 interface ProfileState {

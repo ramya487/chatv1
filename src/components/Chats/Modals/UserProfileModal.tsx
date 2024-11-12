@@ -16,6 +16,7 @@ import Image from "next/image";
 import { IconButton } from "@chakra-ui/react";
 import { EditIcon } from "@chakra-ui/icons";
 import { ImageModal } from "./ImageModal";
+import useProfileStore from "@/store/profileStore";
 
 interface Props {
   children: JSX.Element;
@@ -30,6 +31,9 @@ const UserProfileModal: React.FC<Props> = ({ children, name, email }) => {
   const handleClick = () => {
     fileInputRef.current.click();
   };
+
+  // profile store
+  const { profile } = useProfileStore();
 
   return (
     <>
@@ -52,10 +56,10 @@ const UserProfileModal: React.FC<Props> = ({ children, name, email }) => {
             <Box>
               <Image
                 width={120}
-                src="/quote.png" // need to change it + set config
+                src={!profile.pic ? "/avatar.jpg" : profile.pic as string} // need to change it + set config
                 alt="Profile Image"
                 height={120}
-                className="rounded-full"
+                className="rounded-full w-36 h-36"
               />
               <IconButton
                 position="relative"
