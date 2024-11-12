@@ -19,6 +19,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { instance as UploadInstance } from "@/axios/upload";
 import useProfileStore from "@/store/profileStore";
+import { Spinner } from '@chakra-ui/react'
 
 interface Props {
   fileInputRef: any;
@@ -109,6 +110,7 @@ export function ImageModal({ fileInputRef }: Props) {
               display="flex"
               gap={4}
               onClick={handleClick}
+              disabled={loading}
             >
               <Box>
                 <ArrowBackIcon />
@@ -117,7 +119,7 @@ export function ImageModal({ fileInputRef }: Props) {
             </Button>
             <IconButton
               aria-label="Search database"
-              icon={<CheckIcon />}
+              icon={!loading ? <CheckIcon /> : <Spinner />}
               rounded="full"
               onClick={handleUpload}
             />
