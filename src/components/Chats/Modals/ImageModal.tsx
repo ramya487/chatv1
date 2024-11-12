@@ -1,3 +1,5 @@
+import displayToast from "@/utils/displayToast";
+import generateMessage from "@/utils/messageCheck";
 import { ArrowBackIcon, CheckIcon } from "@chakra-ui/icons";
 import {
   Modal,
@@ -15,6 +17,7 @@ import {
 } from "@chakra-ui/react";
 import Image from "next/image";
 import { useState } from "react";
+import { instance as UploadInstance } from "@/axios/upload";
 
 interface Props {
   fileInputRef: any;
@@ -23,10 +26,12 @@ interface Props {
 export function ImageModal({ fileInputRef }: Props) {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [selectedImage, setSelectedImage] = useState<string | any>(null);
+  const [file, setFile] = useState<any>(null);
 
   const handleChange = (event: any) => {
     const file = event.target.files?.[0];
     if (file) {
+      setFile(file);
       setSelectedImage(URL.createObjectURL(file));
       onOpen();
     }
@@ -34,7 +39,23 @@ export function ImageModal({ fileInputRef }: Props) {
 
   const handleClick = () => {
     fileInputRef.current.click();
-  }
+  };
+
+  const [loading, setLoading] = useState(false);
+  const handleUpload = async () => {
+    try {
+      setLoading(true);
+      const formData = new FormData();
+      formData.append("file", file);
+      const response = await UploadInstance.post("/profile", formData);
+      displayToast(true, generateMessage(response));
+    } catch (error: any) {
+      displayToast(false, generateMessage(error.response));
+    } finally {
+      onClose();
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -93,6 +114,7 @@ export function ImageModal({ fileInputRef }: Props) {
               aria-label="Search database"
               icon={<CheckIcon />}
               rounded="full"
+              onClick={handleUpload}
             />
           </ModalFooter>
         </ModalContent>
