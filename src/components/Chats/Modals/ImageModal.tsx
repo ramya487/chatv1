@@ -18,6 +18,7 @@ import {
 import Image from "next/image";
 import { useState } from "react";
 import { instance as UploadInstance } from "@/axios/upload";
+import useProfileStore from "@/store/profileStore";
 
 interface Props {
   fileInputRef: any;
@@ -27,6 +28,9 @@ export function ImageModal({ fileInputRef }: Props) {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [selectedImage, setSelectedImage] = useState<string | any>(null);
   const [file, setFile] = useState<any>(null);
+
+  // profile store
+  const { setProfile } = useProfileStore();
 
   const handleChange = (event: any) => {
     const file = event.target.files?.[0];
@@ -48,6 +52,7 @@ export function ImageModal({ fileInputRef }: Props) {
       const formData = new FormData();
       formData.append("file", file);
       const response = await UploadInstance.post("/profile", formData);
+      setProfile(response.data.data);
       displayToast(true, generateMessage(response));
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
