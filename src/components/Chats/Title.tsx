@@ -4,7 +4,7 @@ import React from "react";
 const Title = () => {
   return (
     <Box>
-      <Text>Chat Application</Text>
+      <Text textAlign="center">Chat Application</Text>
     </Box>
   );
 };

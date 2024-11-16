@@ -22,7 +22,18 @@ const ChatList = () => {
     try {
       setLoading(true);
       const response = await ChatsClient.get("/fetchchats");
-      setChats(response.data.data);
+      var chats = response.data.data;
+
+      // to arrange the chat list according to the latest message update date/time
+      chats.sort((a: any,b: any) => {
+        if (!a.latestMessage) return 1;
+        if (!b.latestMessage) return -1;
+        const dateA:any = new Date(a.latestMessage.updatedAt);
+        const dateB:any = new Date(b.latestMessage.updatedAt);
+        return (dateA-dateB)<0 ? 1 : -1;
+      })
+
+      setChats(chats);
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
     } finally {
@@ -40,10 +51,18 @@ const ChatList = () => {
 
   return (
     <Box
-      width="25%"
+      width={{
+        base: "100%",
+        md: "25%",
+        lg: "25%"
+      }}
       backgroundColor="white"
       padding="20px"
-      display="flex"
+      display={{
+        base: `${!selectedChat ? "flex" : "none"}`,
+        md: "flex",
+        lg: "flex"
+      }}
       flexDirection="column"
       rounded="5px"
     >
@@ -66,11 +85,11 @@ const ChatList = () => {
         flexDirection="column"
         gap="10px"
         marginTop="10px"
-        justifyContent="center"
+        justifyContent="flex-start"
         alignItems="center"
-        overflow="auto"
-        paddingTop={8}
         paddingRight={1}
+        maxHeight="95%"
+        overflowY="auto"
       >
         {loading ? (
           <Box marginTop="25px">

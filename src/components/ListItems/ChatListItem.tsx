@@ -2,6 +2,7 @@ import { Box, Text } from "@chakra-ui/react";
 import React from "react";
 import useProfileStore from "@/store/profileStore";
 import chatNameLogic from "@/utils/chatNameLogic";
+import senderNameLogic from "@/utils/senderNameLogic";
 
 interface Props {
   item: any;
@@ -11,6 +12,7 @@ interface Props {
 const ChatListItem: React.FC<Props> = ({ item, handleClick }) => {
   const { profile } = useProfileStore();
   const chatName = chatNameLogic(item, profile);
+  const senderName = senderNameLogic(item, profile);
 
   return (
     <Box
@@ -27,6 +29,11 @@ const ChatListItem: React.FC<Props> = ({ item, handleClick }) => {
       onClick={handleClick}
     >
       <Text fontSize="sm">{chatName}</Text>
+      {senderName && (
+        <Text fontSize="10px">
+          {senderName}: {item.latestMessage.content}
+        </Text>
+      )}
     </Box>
   );
 };
