@@ -7,7 +7,7 @@ import { Box, IconButton, Text } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
 import { ViewIcon } from "@chakra-ui/icons";
 import UpdateGroupChatModal from "./Modals/UpdateGroupChatModal";
-import UserProfileModal from "./Modals/UserProfileModal";
+import UserChatModal from "./Modals/UserChatModal";
 import emailLogic from "@/utils/emailLogic";
 import ChatSection from "./ChatSection";
 import displayToast from "@/utils/displayToast";
@@ -17,6 +17,7 @@ import { Input } from "@chakra-ui/react";
 import FetchChatsLoader from "./Loaders/FetchChatsLoader";
 import useSocketStore from "@/store/socketStore";
 import { ArrowBackIcon } from "@chakra-ui/icons";
+import userChatProfileLogic from "@/utils/UserChatProfileLogic";
 
 const SingleChatBox = () => {
   const {
@@ -113,9 +114,10 @@ const SingleChatBox = () => {
       );
     } else {
       return (
-        <UserProfileModal
+        <UserChatModal
           name={chatNameLogic(selectedChat, profile) as string}
           email={emailLogic(selectedChat, profile) as string}
+          pic={userChatProfileLogic(selectedChat, profile) as string}
         >
           <Box padding={2}>
             <ViewIcon
@@ -126,7 +128,7 @@ const SingleChatBox = () => {
               cursor="pointer"
             />
           </Box>
-        </UserProfileModal>
+        </UserChatModal>
       );
     }
   };
