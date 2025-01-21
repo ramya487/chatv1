@@ -4,7 +4,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "mwmdottvmypsbtmrdmuc.supabase.co",
+        hostname: `${process.env.NEXT_PUBLIC_SUPABASE_HOSTNAME}`,
         port: "",
         pathname: "/**",
       },
