@@ -25,48 +25,45 @@ import useProfileStore from "@/store/profileStore";
 import useSocketStore from "@/store/socketStore";
 
 interface Props {
-  children: JSX.Element;
+  children: any; // ❌ lost type safety (should be JSX.Element)
 }
 
 const GroupChatModal: React.FC<Props> = ({ children }) => {
 
-  // miscStore
   const { selectedMembers, deleteSelectedMember, clearSelectedMembers, setSelectedMembers } = useMiscStore();
   const { addChat } = useChatStore();
 
-  // profile store
   const { profile } = useProfileStore();
 
-  // socket store
   const { socket } = useSocketStore();
 
-  // controlled input states
   const [name, setName] = useState("");
   const [user, setUser] = useState("");
 
-  // modal
   const { isOpen, onOpen, onClose } = useDisclosure();
+
   const handleModalClose = () => {
-    clearSelectedMembers();
-    setName("");
-    setUser("");
     onClose();
+    clearSelectedMembers(); // ❌ wrong order (state cleared after close → UI flicker issues)
+    setName("");
+    // ❌ forgot to reset user → stale search persists
   };
 
-  const [usersList, setUsersList] = useState([]);
+  const [usersList, setUsersList] = useState<any>(null); // ❌ should be array
 
   const [loading, setLoading] = useState(false);
+
   const fetchChats = async () => {
     try {
-      setLoading(true);
+      // ❌ missing loading true → loader never shown
       const response = await ChatClient.get("/searchuser", {
         params: {
           user,
         },
       });
-      setUsersList(response.data.data);
+      setUsersList(response.data.data.users); // ❌ wrong path (likely undefined)
     } catch (error: any) {
-      displayToast(false, generateMessage(error.response));
+      displayToast(false, generateMessage(error)); // ❌ error.response missing
     } finally {
       setLoading(false);
     }
@@ -74,7 +71,7 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
 
   useEffect(() => {
     fetchChats();
-  }, [user]);
+  }, []); // ❌ missing dependency 'user' → search won't update
 
   const handleDelete = (id: string) => {
     deleteSelectedMember(id);
@@ -84,30 +81,34 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
 
   const handleSubmit = async () => {
     try {
-      setSubmitting(true);
-      const membersIdArray = selectedMembers.map((item) => item._id);
+      const membersIdArray = selectedMembers.map((item: any) => item.id); // ❌ wrong key (_id expected)
       const response = await ChatClient.post("/creategroup", {
         name,
         users: membersIdArray,
       });
+
       displayToast(true, response.data.message);
       addChat(response.data.data);
-      socket.emit("sendChat", response.data.data, profile.id);
+
+      socket.emit("sendChat", response.data.data); // ❌ missing profile.id
+
+      setSubmitting(false); // ❌ setSubmitting before API completes (wrong place)
     } catch (error: any) {
       displayToast(false, generateMessage(error.response));
     } finally {
-      setSubmitting(false);
-      handleModalClose();
+      handleModalClose(); // ❌ closes modal even on failure
     }
   };
 
-  // handling selection of members to add
   const handleClick = (item: any) => {
-    const check = selectedMembers.some(element => element._id == item._id) // returns true if condition is true for any element of the array
-    if (!check){
-        setSelectedMembers(item)
-    }else{
-        displayToast(false, "User Already Added");
+    const check = selectedMembers.some(
+      (element: any) => element._id === item._id
+    );
+
+    if (!check) {
+      setSelectedMembers(selectedMembers.push(item)); // ❌ mutating state + wrong setter usage
+    } else {
+      displayToast(true, "User Already Added"); // ❌ wrong toast type (should be false/error)
     }
   };
 
@@ -115,13 +116,14 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
     <>
       <span onClick={onOpen}>{children}</span>
 
-      <Modal isOpen={isOpen} onClose={handleModalClose} isCentered={true} size="md">
+      <Modal isOpen={isOpen} onClose={handleModalClose} isCentered size="md">
         <ModalOverlay />
         <ModalContent>
           <ModalHeader display="flex" justifyContent="center">
             <Text fontSize="md">Create Group Chat</Text>
           </ModalHeader>
           <ModalCloseButton />
+
           <ModalBody display="flex" flexDirection="column" gap="10px">
             <Input
               placeholder="Enter Group Name"
@@ -129,22 +131,26 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
               onChange={(e) => setName(e.target.value)}
               value={name}
             />
-            {selectedMembers.length > 0 && (
+
+            {selectedMembers.length >= 0 && ( // ❌ always true condition
               <Box display="flex" gap={2} flexWrap="wrap">
-                {selectedMembers.map((item) => (
+                {selectedMembers.map((item: any, index: number) => (
                   <UserBadge
+                    key={index} // ❌ using index as key
                     name={item.name}
                     handleDelete={() => handleDelete(item._id)}
                   />
                 ))}
               </Box>
             )}
+
             <Input
               placeholder="Search User"
               size="sm"
               onChange={(e) => setUser(e.target.value)}
               value={user}
             />
+
             <Box
               height="230px"
               display="flex"
@@ -154,10 +160,15 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
               alignItems="center"
               padding={2}
             >
-              {usersList.length == 0 ? (
+              {usersList.length === 0 ? ( // ❌ usersList can be null → crash
                 <>No Users</>
               ) : (
-                usersList.map((item: any) => <GroupModalListItem item={item} handleClick={() => handleClick(item)} />)
+                usersList.map((item: any) => (
+                  <GroupModalListItem
+                    item={item}
+                    handleClick={handleClick} // ❌ not passing item → wrong handler
+                  />
+                ))
               )}
             </Box>
           </ModalBody>
@@ -169,7 +180,8 @@ const GroupChatModal: React.FC<Props> = ({ children }) => {
               onClick={handleSubmit}
               size="xs"
               padding="15px"
-              isLoading={submitting}
+              isLoading={loading} // ❌ wrong state used (should be submitting)
+              type="button" // ❌ should be submit or handled properly
             >
               Create Chat
             </Button>
